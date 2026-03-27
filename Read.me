@@ -1,0 +1,432 @@
+# 🤖 Autonomous Multi-Agent AI Developer
+
+An intelligent system that automatically plans, designs, codes, and debugs projects using AI agents powered by Ollama (running locally).
+
+---
+
+## 📋 Overview
+
+This project demonstrates an **Autonomous Multi-Agent System** where different AI agents work together to:
+- 🧠 **Plan** - Break down requirements into tasks
+- 🏗️ **Design** - Create architecture and file structure
+- 💻 **Code** - Generate actual working code
+- 🔧 **Debug** - Fix errors automatically
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.7+
+- Ollama running locally on `http://127.0.0.1:11434`
+- pip package manager
+
+### Installation
+
+```bash
+# 1. Navigate to project
+cd agentic-ai-dev
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Make sure Ollama is running
+# ollama serve (in another terminal)
+
+# 4. Run the system
+python main.py
+
+# 5. Enter your project idea
+# Example: "create a blog application"
+```
+
+---
+
+## 📁 Project Structure
+
+```
+agentic-ai-dev/
+│
+├── 📄 main.py                 # Entry point - orchestrates the workflow
+├── 📄 config.py               # Configuration (API keys, timeouts, etc)
+├── 📄 llm.py                  # LLM communication with Ollama
+│
+├── 📁 agents/                 # AI agents
+│   ├── planner.py             # 🧠 Planning agent
+│   ├── architect.py           # 🏗️ Architecture agent
+│   ├── coder.py               # 💻 Coding agent
+│   ├── debugger.py            # 🔧 Debugging agent
+│   └── prompt_templates.py    # Prompts for agents
+│
+├── 📁 tools/                  # Tools for execution
+│   ├── __init__.py
+│   └── executor.py            # Code execution engine
+│
+├── 📁 memory/                 # Memory & vector storage
+│   ├── __init__.py
+│   └── vector_store.py        # Store embeddings for context
+│
+├── 📁 templates/              # HTML templates (for generated projects)
+│   └── index.html             # Example frontend
+│
+├── 📄 requirements.txt        # Python dependencies
+├── 📄 README.md               # This file
+│
+└── 📝 Generated Files (Auto-created by the system)
+    ├── app.py
+    ├── todo.db
+    ├── temp_exec.py
+    └── ...
+```
+
+---
+
+## 🎯 How It Works
+
+### **The Workflow**
+
+```
+User Input
+    ↓
+1️⃣ PLANNING AGENT
+   └─→ Breaks down idea into tasks
+    ↓
+2️⃣ ARCHITECT AGENT
+   └─→ Designs architecture & file structure
+    ↓
+3️⃣ CODER AGENT
+   └─→ Generates code for each file
+    ↓
+4️⃣ EXECUTOR
+   └─→ Runs the generated code
+    ↓
+❌ Error? → DEBUGGER AGENT (loop back to step 3)
+✅ Success! → PROJECT COMPLETE
+```
+
+---
+
+## 📖 Agent Details
+
+### **1. Planner Agent** (`agents/planner.py`)
+- Analyzes user input
+- Creates task list
+- Outputs: Structured plan of what needs to be built
+
+### **2. Architect Agent** (`agents/architect.py`)
+- Takes the plan
+- Designs system architecture
+- Outputs: JSON with file structure and descriptions
+
+### **3. Coder Agent** (`agents/coder.py`)
+- Takes architecture
+- Generates actual code
+- Outputs: Working code for each file
+
+### **4. Debugger Agent** (`agents/debugger.py`)
+- Analyzes error messages
+- Suggests fixes
+- Outputs: Corrected code
+
+---
+
+## ⚙️ Configuration
+
+Edit `config.py` to customize:
+
+```python
+# LLM Settings
+MODEL_PLANNER = "llama3"          # Model for planning
+MODEL_ARCHITECT = "llama3"        # Model for architecture
+MODEL_CODER = "llama3"            # Model for coding
+MODEL_DEBUGGER = "llama3"         # Model for debugging
+
+# Execution Settings
+MAX_DEBUG_TRIES = 3               # Max retry attempts
+MAIN_FILE = "app.py"              # Main file to execute
+
+# Ollama Settings
+OLLAMA_BASE_URL = "http://127.0.0.1:11434"
+```
+
+---
+
+## 🔌 Dependencies
+
+```
+flask              # Web framework
+flask-cors         # Cross-Origin Resource Sharing
+requests           # HTTP library
+langchain          # LLM framework
+ollama             # Local LLM integration
+sqlite3            # Database (built-in)
+```
+
+Install with:
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 💻 Example Usage
+
+### **Example 1: Create a Todo App**
+```bash
+python main.py
+> Enter your project idea: create a todo app with flask and sqlite
+
+# Output:
+# 🧠 Planning...
+# 🏗️ Designing...
+# 💻 Coding...
+# ▶️  Run Attempt 1/3
+# ✅ SUCCESS!
+```
+
+### **Example 2: Create a Calculator**
+```bash
+python main.py
+> Enter your project idea: create a scientific calculator app
+
+# Similar workflow...
+```
+
+### **Example 3: Create a Chat App**
+```bash
+python main.py
+> Enter your project idea: create a simple chatbot with web interface
+
+# Similar workflow...
+```
+
+---
+
+## 🛠️ Tools & Utilities
+
+### **Executor** (`tools/executor.py`)
+Safely executes generated Python code:
+- Creates temporary file (`temp_exec.py`)
+- Runs as subprocess
+- Captures stdout/stderr
+- Handles timeouts (5 minutes for server apps)
+- Returns (output, error) tuple
+
+---
+
+## 🔒 Security Considerations
+
+⚠️ **Important Notes:**
+- Code execution runs locally in subprocess
+- Generated code runs with your Python permissions
+- No sandboxing - be cautious with untrusted input
+- Database files are not encrypted
+- For production: add authentication, validation, HTTPS
+
+---
+
+## 🐛 Troubleshooting
+
+### **Issue: "Connection to Ollama failed"**
+```bash
+# Make sure Ollama is running:
+ollama serve
+
+# In another terminal, run main.py
+python main.py
+```
+
+### **Issue: "ModuleNotFoundError: No module named 'flask'"**
+```bash
+pip install -r requirements.txt
+```
+
+### **Issue: "Port 5000 already in use"**
+- Edit the generated `app.py`
+- Change `app.run(debug=True, port=5000)` to `port=5001`
+
+### **Issue: "Code execution timed out"**
+- Increase timeout in `tools/executor.py`
+- Some apps need more time to initialize
+
+---
+
+## 📚 Learning Resources
+
+### **About This Project**
+- Learn about Multi-Agent Systems
+- Understand LLM-driven development
+- Explore AI code generation
+- Study Flask and SQLite integration
+
+### **Useful Links**
+- [Ollama Documentation](https://ollama.ai)
+- [LangChain Docs](https://python.langchain.com/)
+- [Flask Tutorial](https://flask.palletsprojects.com/)
+- [SQLite Guide](https://www.sqlite.org/)
+
+---
+
+## 📊 Workflow Diagram
+
+```
+┌─────────────────────────────────────┐
+│   User Input                        │
+│   "Create a blog app"               │
+└────────────┬────────────────────────┘
+             │
+             ▼
+┌─────────────────────────────────────┐
+│  PLANNER AGENT (llama3)             │
+│  ✓ Breaks down requirements         │
+│  ✓ Creates task list                │
+└────────────┬────────────────────────┘
+             │
+             ▼
+┌─────────────────────────────────────┐
+│  ARCHITECT AGENT (llama3)           │
+│  ✓ Designs architecture             │
+│  ✓ Plans file structure             │
+│  ✓ Returns JSON config              │
+└────────────┬────────────────────────┘
+             │
+             ▼
+┌─────────────────────────────────────┐
+│  CODER AGENT (llama3)               │
+│  ✓ Generates code                   │
+│  ✓ Creates files                    │
+│  ✓ Writes to disk                   │
+└────────────┬────────────────────────┘
+             │
+             ▼
+┌─────────────────────────────────────┐
+│  EXECUTOR                           │
+│  ✓ Runs code                        │
+│  ✓ Captures output/errors           │
+└────────────┬────────────────────────┘
+             │
+      ┌──────┴──────┐
+      │             │
+   SUCCESS        ERROR
+      │             │
+      ▼             ▼
+   ✅ DONE  ┌─────────────────┐
+            │ DEBUGGER AGENT  │
+            │ ✓ Analyzes error│
+            │ ✓ Fixes code    │
+            └────────┬────────┘
+                     │
+                     ▼
+                (Retry Loop)
+```
+
+---
+
+## 🎓 Key Concepts
+
+### **Multi-Agent System**
+- Multiple AI agents with specialized roles
+- Each agent focuses on specific task
+- Agents communicate through prompts
+- Orchestrated workflow ensures quality
+
+### **Prompt Engineering**
+- Well-designed prompts guide AI behavior
+- Different prompts for different tasks
+- Template system for consistency
+- Context-aware instructions
+
+### **Code Generation**
+- LLMs can generate functional code
+- Requires proper architecture guidance
+- Testing/debugging for reliability
+- Human review recommended
+
+---
+
+## 🚀 Advanced Usage
+
+### **Custom Prompts**
+Edit `agents/prompt_templates.py` to customize AI behavior
+
+### **Different Models**
+Change `config.py` to use different Ollama models:
+```python
+MODEL_CODER = "mistral"  # Faster, good for coding
+MODEL_CODER = "neural-chat"  # Good for smaller projects
+```
+
+### **Longer Context**
+Increase conversation history in agents for better context
+
+---
+
+## 🎯 Next Steps
+
+1. ✅ Install dependencies
+2. ✅ Start Ollama
+3. ✅ Run `python main.py`
+4. ✅ Describe your project
+5. ✅ Watch it build! 🚀
+
+---
+
+## 📝 Example Project Generated
+
+Your system has generated a **Todo Application** with:
+- ✅ Flask backend
+- ✅ SQLite database
+- ✅ HTML/CSS/JS frontend
+- ✅ RESTful API
+- ✅ Working code
+
+Check the generated files:
+```bash
+python app.py
+# Visit http://localhost:5000
+```
+
+---
+
+## 🤝 Contributing
+
+To improve this system:
+1. Enhance prompts in `agents/`
+2. Add more agent types
+3. Improve error handling
+4. Add new tools/capabilities
+
+---
+
+## 📄 License
+
+This is an experimental project for learning AI, LLMs, and code generation.
+
+---
+
+## 🎉 Success!
+
+You now have a fully functional **Autonomous Multi-Agent AI Developer**!
+
+### Try it:
+```bash
+python main.py
+```
+
+### Tell it what to build:
+```
+create a weather app
+create a music player
+create a blog with comments
+create an expense tracker
+```
+
+Let your imagination run wild! 🚀
+
+---
+
+**Built with:** Flask, Ollama (Local LLMs), LangChain, Python  
+**Powered by:** Multi-Agent AI Architecture  
+**Status:** ✅ Working & Ready to Deploy
+
+**Happy Building! 🎯**
